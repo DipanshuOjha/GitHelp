@@ -3,15 +3,18 @@ package main
 import (
 	"GitHelp/internal/git"
 	"fmt"
+	"log"
+	"os"
 )
 
 func main() {
 	branch, err := git.GetGitCurrentBranch()
 
 	if err != nil {
-		fmt.Println("Some fucked up")
+		log.Printf("Something went wrong %v", err)
+		os.Exit(1)
 	}
 
-	fmt.Println("here is the branch ", branch)
+	fmt.Printf("%s", branch)
 
 }
